@@ -1,6 +1,7 @@
 package com.example.student_library_management_system.model;
 
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -38,6 +39,7 @@ public class Student {
     @Column(name="dob", nullable = false)
     private String dob;
 
+    @JsonManagedReference // manage the printing of data
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "student")
     private Card card;
 }

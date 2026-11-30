@@ -1,6 +1,8 @@
 package com.example.student_library_management_system.model;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
@@ -34,11 +36,12 @@ public class Card {
     @UpdateTimestamp
     private Date updatedDate;
 
+    @JsonBackReference
     @JoinColumn // it joins the primary key student id from student table as foreign key in card table
     @OneToOne // one card will be assigned to one student
     private Student student;
 
-
+    @JsonManagedReference
     @OneToMany(mappedBy = "card")
     private List<Transaction> transactionList;
 
